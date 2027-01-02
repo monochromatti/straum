@@ -19,6 +19,15 @@ cargo run -p straum --example reservoir
 cargo run -p straum --example schedule -- examples/data/tabulated_cascade.json
 ```
 
+For a release build that will run on the build machine, enable CPU-specific
+optimizations in Straum and its Rust dependencies, including PIQP:
+
+```sh
+RUSTFLAGS="-C target-cpu=native" nix develop -c cargo build --release -p straum --example schedule
+```
+
+Leave this flag off for binaries distributed to other machines.
+
 `nix fmt` formats the Rust, Python, Nix and TOML files. The flake check runs the
 same formatters and fails if a file would change.
 
