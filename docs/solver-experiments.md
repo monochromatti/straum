@@ -6,35 +6,6 @@ seconds. Each number is one run on four cores, and unchanged code can take a
 quarter longer from one hour to the next. Compare versions by alternating runs
 on the same files.
 
-## PIQP update and native CPU tuning
-
-Compared PIQP `50095ae` and `028fc8ba` at Straum `b5a37ee` on an Apple M1
-Max (Rust 1.98.1, SCIP 10.0.3). Built three locked release binaries: old
-portable, updated portable, and updated with `-C target-cpu=native` across
-the Rust build. Ran `scripts/benchmark.py` in alternating build order, three
-times per seven-day case (30 s limit) and twice per fourteen-day case (45 s
-limit). Tokke–Vinje used the September 1, 2024 UTC start and SINTEF data
-revision `ba2f2fc1`. Other desktop processes were present.
-
-All 30 runs returned verified schedules. Each cell shows median seconds to
-first verified schedule / median seconds to process exit.
-
-| Case | Old portable | Updated portable | Updated native |
-| --- | ---: | ---: | ---: |
-| Tokke–Vinje, 7 days | 6.61 / 30.85 | 7.26 / 30.98 | 6.48 / 30.81 |
-| Mixed valley, 7 days | 0.547 / 16.94 | 0.582 / 17.00 | 0.586 / 16.95 |
-| Tokke–Vinje, 14 days | 14.27 / 46.48 | 14.81 / 46.35 | 14.46 / 46.36 |
-| Mixed valley, 14 days | 0.921 / 17.36 | 0.874 / 17.07 | 0.906 / 17.46 |
-
-The updated portable build returned 0.29 s sooner on fourteen-day mixed
-valley, but native tuning did not retain that gain. The seven-day Tokke–Vinje
-native median was slightly faster than the old build, but native runs ranged
-from 6.48 to 11.17 s to first verification. Mixed-valley income was unchanged
-to the nearest currency unit. Tokke–Vinje median income changed by at most
-0.003% relative to baseline, with individual updated fourteen-day runs both
-above and below it. These runs do not establish a consistent end-to-end
-speedup; the Tokke–Vinje return times are dominated by the search limit.
-
 ## Reproduction
 
 Generate the synthetic cases with the [comparison script](testing.md#comparing-solvers)
